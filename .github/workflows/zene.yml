@@ -1,0 +1,21 @@
+name: zene-letoltes
+on: { push: { branches: [anyag-letoltes] } }
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p zene_uj
+          curl -sL -A "Mozilla/5.0" "https://mixkit.co/free-stock-music/tag/fashion/" -o p1.html
+          curl -sL -A "Mozilla/5.0" "https://mixkit.co/free-stock-music/tag/fashion/?page=2" -o p2.html
+          cat p1.html p2.html | grep -oE 'https://assets\.mixkit\.co/music/[0-9]+/mixkit-[a-z0-9-]+\.mp3' | sort -u > lista.txt
+          cat lista.txt
+          for s in one-more-dance gimme-that-groove midnight-funk life-is-a-dream disco-aint-old-school funky-triplets what-about-action island-beat cat-walk funkee-monkeee; do
+            u=$(grep -m1 "mixkit-$s" lista.txt || true)
+            [ -n "$u" ] && curl -sL "$u" -o "zene_uj/$s.mp3"
+          done
+          ls -la zene_uj
+          git config user.name bot; git config user.email bot@x
+          git add zene_uj lista.txt; git commit -m "zene" && git push
