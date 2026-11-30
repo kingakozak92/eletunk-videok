@@ -1,0 +1,15 @@
+name: tt
+on: { push: { branches: [anyag-letoltes] } }
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tt
+          for p in 6727/preview/z53lq 6729/preview/vuvas 6079/preview/3qss9 6495/preview/nj1tr 6585/preview/nqs6n 5659/preview/xvzn9 1749/preview/1018 6734/preview/ymdaz; do
+            id=${p%%/*}; curl -sL "https://d1s1y0ui543e5o.cloudfront.net/tracks/$p.mp3" -o tt/$id.mp3; done
+          ls -la tt
+          git config user.name bot; git config user.email bot@x
+          git add tt; git commit -m "tt" && git push
