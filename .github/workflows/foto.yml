@@ -8,21 +8,30 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p foto_uj
-          for q in "styria-winter" "snowy-village-austria" "austria-winter-sunny" "snowy-mountain-village" "winter-landscape-sunny"; do
-            curl -sL -A "Mozilla/5.0" "https://unsplash.com/napi/search/photos?query=$q&per_page=8&orientation=portrait" -o "s_$q.json"
-            python3 - "$q" <<'PY'
-          import json,sys,subprocess
-          q=sys.argv[1]
-          try: d=json.load(open(f"s_{q}.json"))
-          except Exception as e: print("ERR",q,e); sys.exit()
-          for r in d.get("results",[]):
-              if r.get("premium") or r.get("plus"): continue
-              u=r["urls"]["raw"]+"&w=2200&q=85&fm=jpg"
-              fn=f"foto_uj/{q}_{r['id']}.jpg"
-              subprocess.run(["curl","-sL",u,"-o",fn])
-              print(fn,(r.get("alt_description") or "")[:60])
+          python3 <<'PY'
+          import json,urllib.request,urllib.parse
+          H={"User-Agent":"eletunk-foto/1.0 (kingakozak92 github)"}
+          def get(u): return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=30))
+          qs=["Steiermark Winter Schnee","Schöckl Winter","Styria winter snow","Winterlandschaft Steiermark","snowy village Austria sunny","Austria winter landscape blue sky"]
+          seen=set(); log=[]
+          for q in qs:
+              u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":q+" filetype:bitmap","gsrnamespace":6,"gsrlimit":40,"prop":"imageinfo","iiprop":"url|extmetadata|size","iiurlwidth":2200})
+              try: d=get(u)
+              except Exception as e: print("ERR",q,e); continue
+              for p in d.get("query",{}).get("pages",{}).values():
+                  ii=p["imageinfo"][0]; lic=ii.get("extmetadata",{}).get("LicenseShortName",{}).get("value","")
+                  if p["title"] in seen or ii["width"]<2000: continue
+                  ok=any(k in lic.lower() for k in ["cc0","public domain","cc by 4","cc by 3","cc by-sa"])
+                  if not ok: continue
+                  seen.add(p["title"]); n=len(seen)
+                  fn=f"foto_uj/w{n:02d}.jpg"
+                  try: urllib.request.urlretrieve(ii["thumburl"],fn) if False else open(fn,"wb").write(urllib.request.urlopen(urllib.request.Request(ii["thumburl"],headers=H),timeout=60).read())
+                  except Exception as e: print("dl",e); continue
+                  art=ii.get("extmetadata",{}).get("Artist",{}).get("value","")
+                  log.append({"f":fn,"title":p["title"],"lic":lic,"artist":art,"page":ii.get("descriptionurl")})
+                  if n>=36: break
+          json.dump(log,open("foto_uj/lista.json","w"),ensure_ascii=False,indent=1); print(len(log))
           PY
-          done
-          ls -la foto_uj
+          ls foto_uj | head
           git config user.name bot; git config user.email bot@x
           git add foto_uj; git commit -m "foto" && git push
