@@ -1,0 +1,15 @@
+name: test
+on: { push: { branches: [anyag-letoltes] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tst
+          curl -sL -A "Mozilla/5.0" "https://kworb.net/charts/tiktok/at.html" -o tst/at.html -w '%{http_code}\n' > tst/code.txt
+          curl -sL -A "Mozilla/5.0" "https://kworb.net/charts/tiktok/de.html" -o tst/de.html -w '%{http_code}\n' >> tst/code.txt
+          curl -sL -A "Mozilla/5.0" "https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en" -o /dev/null -w 'cc %{http_code}\n' >> tst/code.txt
+          git config user.name bot; git config user.email bot@x
+          git add tst; git commit -m "tst" && git push
