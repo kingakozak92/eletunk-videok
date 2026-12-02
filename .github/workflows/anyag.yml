@@ -12,25 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: videos
         run: |
-          mkdir -p anyag/vid
-          python3 - <<'PY'
-          import re, urllib.request
-          H={"User-Agent":"Mozilla/5.0"}
-          tags=["health-insurance","credit-card","id-card","identity","photo-booth","portrait","selfie","reception","receptionist","doctor-office","pharmacist","prescription","nurse","police-officer","government","bureaucracy","documents","paperwork","queue","clock","deadline","phone-call","worried","surprised","thinking"]
-          for t in tags:
-              try: html=urllib.request.urlopen(urllib.request.Request(f"https://mixkit.co/free-stock-video/{t}/",headers=H),timeout=30).read().decode("utf8","ignore")
-              except Exception as e: print(t,e); continue
-              urls=[]
-              for u in re.findall(r'https://assets\.mixkit\.co/videos/[^"\'\s]+?-360\.mp4',html):
-                  if u not in urls: urls.append(u)
-              n=0
-              for u in urls[:8]:
-                  try:
-                      d=urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=60).read()
-                      open(f"anyag/vid/{t}__{u.split('/')[-1]}","wb").write(d); n+=1
-                  except Exception as e: print(u,e)
-              print(t,len(urls),n)
-          PY
+          rm -rf anyag; mkdir -p anyag/hd
+          for id in 35902 4815 8994 46533 28886 28901 17487 5640 43257; do
+            for q in 1080 720; do
+              curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
+            done
+          done
+          ls -la anyag/hd
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
