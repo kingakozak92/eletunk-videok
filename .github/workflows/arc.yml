@@ -1,0 +1,14 @@
+name: arc
+on: { push: { branches: [anyag-letoltes] } }
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p arc
+          for id in bgm-daily-41 bgm-daily-42; do curl -sL "https://arcalune.com/api/tracks/$id/download" -o arc/$id.mp3; done
+          ls -la arc
+          git config user.name bot; git config user.email bot@x
+          git add arc; git commit -m "arc" && git push
