@@ -12,29 +12,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: videos
         run: |
-          mkdir -p anyag/vid
-          python3 - <<'PY'
-          import re, urllib.request
-          H={"User-Agent":"Mozilla/5.0"}
-          tags=["doctor","pharmacy","medicine","hospital","passport","photographer","camera","police","office","card","waiting-room","wallet","mailbox","calendar","woman-phone","stress"]
-          for t in tags:
-              try: html=urllib.request.urlopen(urllib.request.Request(f"https://mixkit.co/free-stock-video/{t}/",headers=H),timeout=30).read().decode("utf8","ignore")
-              except Exception as e: print(t,e); continue
-              urls=[]
-              for u in re.findall(r'https://assets\.mixkit\.co/videos/[^"\'\s]+?-360\.mp4',html):
-                  if u not in urls: urls.append(u)
-              if not urls:
-                  for u in re.findall(r'https://assets\.mixkit\.co/[^"\'\s]+?\.mp4',html):
-                      if u not in urls: urls.append(u)
-              n=0
-              for u in urls[:6]:
-                  try:
-                      d=urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=60).read()
-                      open(f"anyag/vid/{t}__{u.split('/')[-1]}","wb").write(d); n+=1
-                  except Exception as e: print(u,e)
-              print(t,len(urls),n)
-          PY
-          ls -la anyag/vid | head -100
+          mkdir -p anyag/hd
+          for id in 18264 41636 48903 8768 27691 4727 21668 2847 17412 12913 5433 4701 39790 34408; do
+            for q in 1080 720; do
+              curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
+            done
+          done
+          curl -sfL -o anyag/hd/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf" && echo inter
+          curl -sfL -o anyag/hd/InterItalic.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter-Italic%5Bopsz,wght%5D.ttf" && echo interi
+          curl -sfL -o anyag/hd/Playfair.ttf "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf" && echo pf
+          curl -sfL -o anyag/hd/PlayfairItalic.ttf "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay-Italic%5Bwght%5D.ttf" && echo pfi
+          curl -sfL -o anyag/hd/Emoji.ttf "https://github.com/google/fonts/raw/main/ofl/notocoloremoji/NotoColorEmoji-Regular.ttf" && echo emoji
+          ls -la anyag/hd
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
