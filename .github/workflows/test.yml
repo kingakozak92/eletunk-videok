@@ -1,0 +1,14 @@
+name: test
+on: { push: { branches: [anyag-letoltes] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tst
+          for u in "https://pixabay.com/music/search/vlog/" "https://pixabay.com/api/?key=x&q=test" "https://uppbeat.io/browse/music/vlog"; do
+            c=$(curl -sL -A "Mozilla/5.0" -o /dev/null -w '%{http_code}' "$u"); echo "$u $c" >> tst/res.txt; done
+          git config user.name bot; git config user.email bot@x
+          git add tst; git commit -m "tst" && git push
