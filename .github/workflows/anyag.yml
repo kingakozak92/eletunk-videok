@@ -10,17 +10,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: videos
+      - name: commons
         run: |
-          rm -rf anyag; mkdir -p anyag/hd
-          for id in 17051 15886 47735 18263 15800 46755 45506 2385 8607; do
-            for q in 1080 720; do
-              curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
-            done
-          done
-          sleep 3
-          curl -sfL -A "EletunkBot/1.0 (kingakozak92@github)" -o anyag/hd/anmelde.jpg "https://upload.wikimedia.org/wikipedia/commons/5/5d/Anmeldebescheinigung-%C3%96sterreich.jpg" && echo img
-          ls -la anyag/hd
+          rm -rf anyag; mkdir -p anyag/kep
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, time, re
+          UA={"User-Agent":"EletunkBot/1.0 (kingakozak92@github)"}
+          Q={"car":"car covered in snow winter","scrape":"ice scraper windshield","exhaust":"car exhaust winter cold","shovel":"snow shovel sidewalk","sidewalk":"snowy sidewalk Austria","fireworks":"New Year fireworks Vienna","firework2":"Silvester Feuerwerk","jam":"Autobahn Stau Österreich","rettung":"Rettungsgasse","ambulance":"Austrian ambulance","graz":"Graz winter snow","street":"Austria village snow winter street"}
+          meta={}
+          for k,q in Q.items():
+              u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":"filetype:bitmap "+q,"gsrnamespace":6,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata|size","iiurlwidth":1080})
+              try: d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA)))
+              except Exception as e: print(k,e); continue
+              pages=sorted(d.get("query",{}).get("pages",{}).values(),key=lambda p:p.get("index",0))
+              n=0
+              for p in pages:
+                  ii=p["imageinfo"][0]; em=ii.get("extmetadata",{})
+                  lic=em.get("LicenseShortName",{}).get("value","")
+                  if not re.search(r"CC0|Public domain|CC BY(-SA)? [234]",lic,re.I): continue
+                  if ii.get("height",0)<700 and ii.get("width",0)<700: continue
+                  fn=f"{k}_{n}.jpg"
+                  try:
+                      urllib.request.urlretrieve if False else None
+                      data=urllib.request.urlopen(urllib.request.Request(ii["thumburl"],headers=UA)).read()
+                      open("anyag/kep/"+fn,"wb").write(data)
+                  except Exception as e: print(e); continue
+                  artist=re.sub("<[^>]+>","",em.get("Artist",{}).get("value",""))[:80]
+                  meta[fn]={"title":p["title"],"lic":lic,"artist":artist,"w":ii["width"],"h":ii["height"]}
+                  n+=1; time.sleep(1)
+                  if n>=5: break
+          json.dump(meta,open("anyag/kep/meta.json","w"),ensure_ascii=False,indent=1)
+          print(len(meta))
+          PY
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
