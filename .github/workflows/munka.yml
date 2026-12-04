@@ -16,13 +16,22 @@ jobs:
         run: |
           pip install -q faster-whisper
           python3 - <<'PY'
-          import json
-          from faster_whisper import WhisperModel
+          import json, os
+          from faster_whisper import WhisperModel, decode_audio
           m=WhisperModel("medium",compute_type="int8")
-          out=[]
-          for temp in [0.0,0.4]:
-              segs,_=m.transcribe("hang/hang.wav",language="hu",word_timestamps=True,beam_size=5,temperature=temp,vad_filter=False,condition_on_previous_text=False)
-              out.append([[(w.word,w.start,w.end) for w in s.words] for s in segs])
+          a=decode_audio("hang/hang.wav",sampling_rate=16000)
+          if os.path.exists("hang/chunks.json"):
+              out=[]
+              P="Hát, ö, szóval, a, a, ööö, izé, akinek, akinek szüksége, kell, kell hozzá."
+              for s,e in json.load(open("hang/chunks.json")):
+                  seg=a[int(max(0,s-0.08)*16000):int((e+0.08)*16000)]
+                  segs,_=m.transcribe(seg,language="hu",word_timestamps=True,beam_size=5,temperature=0.0,vad_filter=False,condition_on_previous_text=False,initial_prompt=P)
+                  out.append([s,e,[(w.word,w.start+s-0.08,w.end+s-0.08) for sg in segs for w in sg.words]])
+          else:
+              out=[]
+              for temp in [0.0,0.4]:
+                  segs,_=m.transcribe("hang/hang.wav",language="hu",word_timestamps=True,beam_size=5,temperature=temp,vad_filter=False,condition_on_previous_text=False)
+                  out.append([[(w.word,w.start,w.end) for w in s.words] for s in segs])
           json.dump(out,open("atiras.json","w"),ensure_ascii=False)
           PY
       - name: commit
