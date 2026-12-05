@@ -1,127 +1,67 @@
 {
- "apotheke_0.jpg": {
-  "title": "File:Apotheke zum weißen Engel, Vienna.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Thomas Ledl"
- },
- "apotheke_1.jpg": {
-  "title": "File:Rathaus Apotheke Voitsberg.jpg",
-  "lic": "CC BY 4.0",
-  "artist": "Thomas Ledl"
- },
- "apotheke_2.jpg": {
-  "title": "File:St. Pölten Apotheke Zum Goldene Löwen Wienerstraße 1-0193.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Isiwal"
- },
- "apotheke_3.jpg": {
-  "title": "File:Sonnen-Apotheke Köflach 02.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Funke"
- },
- "apotheke_4.jpg": {
-  "title": "File:Sonnen-Apotheke Köflach 01.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Funke"
- },
- "pharmacy_0.jpg": {
-  "title": "File:Generic medicines with the yellow G stripe on pharmacy shelves, São Paulo.jpg",
-  "lic": "CC0",
-  "artist": "Wilfredo Rodríguez (Wilfredor)"
- },
- "pharmacy_1.jpg": {
-  "title": "File:Former pharmacy, shelves with medicines.jpg",
-  "lic": "CC BY 4.0",
-  "artist": "Zalasem1"
- },
- "pharmacy_2.jpg": {
-  "title": "File:A long wall in a room with decorated pharmacy jars on shelve Wellcome V0029792.jpg",
-  "lic": "CC BY 4.0",
-  "artist": ""
- },
- "pharmacy_3.jpg": {
-  "title": "File:Pharmacist at People's Drug Store, No. 5, 8th and H Streets, N.E., Washington, D.C., looking at prescriptions(?) on the counter in room lined with shelves of pharmacy bottles LCCN2001701714.jpg",
-  "lic": "Public domain",
-  "artist": "National Photo Company Collection"
- },
- "pharmacy_4.jpg": {
-  "title": "File:Hospital Pharmacy.JPG",
-  "lic": "Public domain",
-  "artist": "User:Mattes"
- },
- "calendar_0.jpg": {
-  "title": "File:Bloem van een kerstroos (Helleborus niger) 16-12-2021. (d.j.b) 02.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Dominicus Johannes Bergsma"
- },
- "calendar_1.jpg": {
-  "title": "File:December 25 - calendar sheet.jpg",
-  "lic": "CC0",
-  "artist": "Karen Arnold"
- },
- "calendar_2.jpg": {
-  "title": "File:Trivulzio book of hours - KW SMC 1 - Calendar for the month of December - recto.jpg",
-  "lic": "Public domain",
-  "artist": "Nicolas Spierinc"
- },
- "calendar_3.jpg": {
-  "title": "File:Trivulzio book of hours - KW SMC 1 - Calendar for the month of December - verso.jpg",
-  "lic": "Public domain",
-  "artist": "Nicolas Spierinc"
- },
- "calendar_4.jpg": {
-  "title": "File:December San Zeno Verona.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Manuel Ramírez Sánchez"
- },
- "tools_0.jpg": {
-  "title": "File:Haltern am See, Sythen, Werkzeughalle der Quarzwerke -- 2015 -- 4990.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Dietmar Rabich"
- },
- "tools_1.jpg": {
-  "title": "File:CH.ZG.Zug Museum-Burg-Zug shoemaker's-workbench-around-1930.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Roy Egloff"
- },
- "tools_2.jpg": {
-  "title": "File:Engraving showing two putti using a Roman workbench, based on a fresco from the ruins of Herculaneum.jpg",
+ "sick_0.jpg": {
+  "title": "File:Private William Francis Conabree CEF WW1 (294072908).jpg",
   "lic": "CC BY 2.0",
-  "artist": "Filippo Morghen"
+  "artist": "Gerry Lauzon from Montreal, Canada"
  },
- "tools_3.jpg": {
-  "title": "File:Workbench (PSF)trans.png",
-  "lic": "CC0",
-  "artist": "Pearson Scott Foresman"
- },
- "tools_4.jpg": {
-  "title": "File:Workbench (PSF).png",
+ "sick_1.jpg": {
+  "title": "File:Frances (Appleton) Longfellow to Emmeline (Austin) Wadsworth, 22 August 1841 (988e7e63-3135-4f92-8898-fc917b85c0f8).jpg",
   "lic": "Public domain",
-  "artist": "Pearson Scott Foresman"
+  "artist": "Fanny (Appleton) Longfellow (1817-1861)"
  },
- "family_0.jpg": {
-  "title": "File:Annual Red Mountain Family Services Treatment Foster Parent Appreciation Lunch, Rio Rancho, New Mexico 04.jpg",
+ "sick_2.jpg": {
+  "title": "File:Frances (Appleton) Longfellow to Emmeline (Austin) Wadsworth, 22 August 1841 (4ae1bc0a-8d67-4b14-bf29-ac0d12b7e9c1).jpg",
   "lic": "Public domain",
-  "artist": "Deb Haaland"
+  "artist": "Fanny (Appleton) Longfellow (1817-1861)"
  },
- "family_1.jpg": {
-  "title": "File:Child love.jpg",
-  "lic": "CC BY-SA 4.0",
-  "artist": "Divya dsc"
+ "office_0.jpg": {
+  "title": "File:Seattle City Light worker with office machine, 1954.jpg",
+  "lic": "CC BY 2.0",
+  "artist": "Seattle Municipal Archives"
  },
- "family_2.jpg": {
-  "title": "File:Jacob Jordaens - The Virgin and Child with St. John and His Parents.jpg",
-  "lic": "Public domain",
-  "artist": "Jacob Jordaens"
- },
- "family_3.jpg": {
-  "title": "File:Stroop Report - Warsaw Ghetto Uprising 06b.jpg",
-  "lic": "Public domain",
-  "artist": "Unknown authorUnknown author (Franz Konrad confessed to taking some of the phot"
- },
- "family_4.jpg": {
-  "title": "File:Photograph of President Truman shaking hands with a child upon his arrival at the Fort Jefferson National Monument. - NARA - 200591.jpg",
+ "office_1.jpg": {
+  "title": "File:Card puncher - NARA - 513295.jpg",
   "lic": "Public domain",
   "artist": "Unknown authorUnknown author or not provided"
+ },
+ "office_2.jpg": {
+  "title": "File:X-Y plot of algorithmically-generated AI art of office worker demonstrating the use of prompt emphasis.png",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Benlisquare"
+ },
+ "office_3.jpg": {
+  "title": "File:FNV Belastingservice.JPG",
+  "lic": "CC BY 3.0",
+  "artist": "S.J. de Waard"
+ },
+ "office_4.jpg": {
+  "title": "File:Bookmark-inside-office.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Bookmark Content"
+ },
+ "handshake_0.jpg": {
+  "title": "File:Business man and woman handshake in work office.jpg",
+  "lic": "CC BY 2.0",
+  "artist": "perzon seo"
+ },
+ "handshake_1.jpg": {
+  "title": "File:Deputy Secretary Sherman at the New Orleans Passport Center and Diplomatic Security Resident Office (52810602046).jpg",
+  "lic": "Public domain",
+  "artist": "U.S. Department of State from United States"
+ },
+ "handshake_2.jpg": {
+  "title": "File:Don Graves and Zorana Mihajlović at P-TECC Business Forum (1).jpg",
+  "lic": "Public domain",
+  "artist": "Office of U.S. Deputy Commerce Secretary"
+ },
+ "handshake_3.jpg": {
+  "title": "File:Joko Widodo met with SK President Moon Jae-in and business leaders in Seoul.jpg",
+  "lic": "Public domain",
+  "artist": "Office of President of Indonesia"
+ },
+ "handshake_4.jpg": {
+  "title": "File:Assignment- 48-DPA-07-12-07 SOI K Pres America) Preserve America ceremony (at the Caucus Room of the Cannon House Office Building on Capitol Hill), where Secretary Dirk Kempthorne ( - DPLA - 15f9e822841b354a5ce6085f404ef66f.JPG",
+  "lic": "Public domain",
+  "artist": "Department of the Interior. National Business Center. Administrative Operations"
  }
 }
