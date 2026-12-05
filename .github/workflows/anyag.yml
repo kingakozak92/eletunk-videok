@@ -16,7 +16,7 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request, urllib.parse, time, re
           UA={"User-Agent":"EletunkBot/1.0 (kingakozak92@github)"}
-          Q={"apotheke":"Apotheke Österreich","pharmacy":"pharmacy shelves medicine","calendar":"calendar december","tools":"work tools workbench","family":"family hands child parents"}
+          Q={"sick":"woman sick in bed with cold","beach":"beach holiday sunbed sea","office":"office worker desk computer","box":"office desk cardboard box moving","handshake":"handshake business office"}
           meta={}
           for k,q in Q.items():
               u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":"filetype:bitmap "+q,"gsrnamespace":6,"gsrlimit":15,"prop":"imageinfo","iiprop":"url|extmetadata|size","iiurlwidth":1600})
