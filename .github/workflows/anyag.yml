@@ -16,7 +16,7 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request, urllib.parse, time, re
           UA={"User-Agent":"EletunkBot/1.0 (kingakozak92@github)"}
-          Q={"euro":"euro banknotes coins","money":"euro money wallet","work":"factory worker Austria","job":"warehouse worker","heat":"radiator thermostat heating","heater":"heizung thermostat","father":"father holding newborn baby","dad":"dad baby hands","study":"adult student studying laptop books","books":"library study desk","graz":"Graz Uhrturm winter","ams":"Arbeitsmarktservice"}
+          Q={"apotheke":"Apotheke Österreich","pharmacy":"pharmacy shelves medicine","calendar":"calendar december","tools":"work tools workbench","family":"family hands child parents"}
           meta={}
           for k,q in Q.items():
               u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":"filetype:bitmap "+q,"gsrnamespace":6,"gsrlimit":15,"prop":"imageinfo","iiprop":"url|extmetadata|size","iiurlwidth":1600})
