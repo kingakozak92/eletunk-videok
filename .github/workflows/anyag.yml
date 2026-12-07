@@ -38,6 +38,26 @@ jobs:
                   if n>=5: break
           json.dump(meta,open("anyag/kep/meta.json","w"),ensure_ascii=False,indent=1)
           PY
+      - name: urls
+        run: |
+          mkdir -p anyag/url
+          python3 - <<'PY'
+          import urllib.request, re
+          UA={"User-Agent":"Mozilla/5.0"}
+          def get(u,fn):
+              try: open("anyag/url/"+fn,"wb").write(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()); print("ok",fn)
+              except Exception as e: print("ERR",fn,e)
+          get("https://www.bmi.gv.at/312/files/muster_der_aufenthaltstitel_und_dokumentationen/nag-dokumente-stand-01102023.pdf","nag.pdf")
+          get("https://www.consilium.europa.eu/prado/en/AUT-HO-09003/index.html","prado.html")
+          try:
+              h=open("anyag/url/prado.html",encoding="utf-8",errors="ignore").read()
+              imgs=re.findall(r'(?:src|href)="([^"]+\.(?:jpg|jpeg|png))"',h,re.I)
+              for i,u in enumerate(imgs[:8]):
+                  if u.startswith("/"): u="https://www.consilium.europa.eu"+u
+                  elif not u.startswith("http"): u="https://www.consilium.europa.eu/prado/en/AUT-HO-09003/"+u
+                  get(u,f"prado_{i}"+u[-4:])
+          except Exception as e: print(e)
+          PY
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
