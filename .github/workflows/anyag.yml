@@ -16,7 +16,7 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request, urllib.parse, time, re
           UA={"User-Agent":"EletunkBot/1.0 (kingakozak92@github)"}
-          Q={"therm":"clinical thermometer fever","tissue":"paper tissues box cold","beach":"beach umbrella sunbeds","lake":"Wörthersee bathing","suitcase":"suitcase packed travel"}
+          Q={"dauer":"Bescheinigung des Daueraufenthalts","dauer2":"Daueraufenthalt EWR Österreich","anm":"Anmeldebescheinigung Österreich"}
           meta={}
           for k,q in Q.items():
               u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":"filetype:bitmap "+q,"gsrnamespace":6,"gsrlimit":15,"prop":"imageinfo","iiprop":"url|extmetadata|size","iiurlwidth":1600})
