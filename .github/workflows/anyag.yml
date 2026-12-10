@@ -12,12 +12,37 @@ jobs:
       - uses: actions/checkout@v4
       - name: hd
         run: |
-          rm -rf anyag; mkdir -p anyag/hd
-          for id in 4521 13976 2675 47815 45257 52452 24723 34562 41389 33327; do
+          rm -rf anyag; mkdir -p anyag/hd anyag/kep
+          for id in 35540 64 45258 52427 47491 45312 49701 41540 72 27717; do
             for q in 1080 720; do
               curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
             done
           done
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, time, re
+          UA={"User-Agent":"EletunkBot/1.0 (kingakozak92@github)"}
+          Q={"radar":"Radarkasten Österreich","radar2":"Radarbox Austria speed camera","tempo":"Geschwindigkeitsbeschränkung Österreich Verkehrszeichen"}
+          meta={}
+          for k,q in Q.items():
+              u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":"filetype:bitmap "+q,"gsrnamespace":6,"gsrlimit":15,"prop":"imageinfo","iiprop":"url|extmetadata|size","iiurlwidth":1600})
+              try: d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA)))
+              except Exception as e: print(k,e); continue
+              pages=sorted(d.get("query",{}).get("pages",{}).values(),key=lambda p:p.get("index",0))
+              n=0
+              for p in pages:
+                  ii=p["imageinfo"][0]; em=ii.get("extmetadata",{})
+                  lic=em.get("LicenseShortName",{}).get("value","")
+                  if not re.search(r"CC0|Public domain|CC BY(-SA)? [234]",lic,re.I): continue
+                  if ii.get("height",0)<900 and ii.get("width",0)<900: continue
+                  fn=f"{k}_{n}.jpg"
+                  try: open("anyag/kep/"+fn,"wb").write(urllib.request.urlopen(urllib.request.Request(ii["thumburl"],headers=UA)).read())
+                  except Exception as e: print(e); continue
+                  artist=re.sub("<[^>]+>","",em.get("Artist",{}).get("value",""))[:80]
+                  meta[fn]={"title":p["title"],"lic":lic,"artist":artist.strip()}
+                  n+=1; time.sleep(1)
+                  if n>=5: break
+          json.dump(meta,open("anyag/kep/meta.json","w"),ensure_ascii=False,indent=1)
+          PY
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
