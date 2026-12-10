@@ -13,7 +13,7 @@ jobs:
       - name: hd
         run: |
           rm -rf anyag; mkdir -p anyag/hd anyag/kep
-          for id in 35540 64 45258 52427 47491 45312 49701 41540 72 27717; do
+          for id in 41537 43191 24165 4633 41373 39825; do
             for q in 1080 720; do
               curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
             done
