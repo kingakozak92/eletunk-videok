@@ -10,38 +10,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: hd
+      - name: mixkit
         run: |
-          rm -rf anyag; mkdir -p anyag/hd anyag/kep
-          for id in 41537 43191 24165 4633 41373 39825; do
-            for q in 1080 720; do
-              curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
-            done
-          done
+          rm -rf anyag; mkdir -p anyag/mk
           python3 - <<'PY'
-          import json, urllib.request, urllib.parse, time, re
-          UA={"User-Agent":"EletunkBot/1.0 (kingakozak92@github)"}
-          Q={"radar":"Radarkasten Österreich","radar2":"Radarbox Austria speed camera","tempo":"Geschwindigkeitsbeschränkung Österreich Verkehrszeichen"}
-          meta={}
-          for k,q in Q.items():
-              u="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":"filetype:bitmap "+q,"gsrnamespace":6,"gsrlimit":15,"prop":"imageinfo","iiprop":"url|extmetadata|size","iiurlwidth":1600})
-              try: d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA)))
-              except Exception as e: print(k,e); continue
-              pages=sorted(d.get("query",{}).get("pages",{}).values(),key=lambda p:p.get("index",0))
+          import urllib.request, re
+          UA={"User-Agent":"Mozilla/5.0"}
+          seen=set()
+          for tag in ["traffic-light","parking","crosswalk","pedestrian","ambulance","traffic-jam","parking-lot","turn-signal"]:
+              try: h=urllib.request.urlopen(urllib.request.Request(f"https://mixkit.co/free-stock-video/{tag}/",headers=UA),timeout=60).read().decode("utf-8","ignore")
+              except Exception as e: print(tag,e); continue
+              ids=[]
+              for m in re.findall(r"assets\.mixkit\.co/videos/(\d+)/",h):
+                  if m not in ids: ids.append(m)
               n=0
-              for p in pages:
-                  ii=p["imageinfo"][0]; em=ii.get("extmetadata",{})
-                  lic=em.get("LicenseShortName",{}).get("value","")
-                  if not re.search(r"CC0|Public domain|CC BY(-SA)? [234]",lic,re.I): continue
-                  if ii.get("height",0)<900 and ii.get("width",0)<900: continue
-                  fn=f"{k}_{n}.jpg"
-                  try: open("anyag/kep/"+fn,"wb").write(urllib.request.urlopen(urllib.request.Request(ii["thumburl"],headers=UA)).read())
-                  except Exception as e: print(e); continue
-                  artist=re.sub("<[^>]+>","",em.get("Artist",{}).get("value",""))[:80]
-                  meta[fn]={"title":p["title"],"lic":lic,"artist":artist.strip()}
-                  n+=1; time.sleep(1)
-                  if n>=5: break
-          json.dump(meta,open("anyag/kep/meta.json","w"),ensure_ascii=False,indent=1)
+              for i in ids:
+                  if i in seen: continue
+                  seen.add(i)
+                  try: open(f"anyag/mk/{tag}__{i}.mp4","wb").write(urllib.request.urlopen(urllib.request.Request(f"https://assets.mixkit.co/videos/{i}/{i}-360.mp4",headers=UA),timeout=60).read()); n+=1
+                  except Exception as e: print(i,e)
+                  if n>=7: break
+              print(tag,len(ids),n)
           PY
       - name: commit
         run: |
