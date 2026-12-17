@@ -10,31 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: mixkit
+      - name: hd
         run: |
-          rm -rf anyag; mkdir -p anyag/mk
-          for t in clock night-office factory-worker construction-worker tired calculator money writing-notes warehouse working-late; do
-            curl -sL -A "Mozilla/5.0" "https://mixkit.co/free-stock-video/$t/" > anyag/mk/p_$t.html || true
+          rm -rf anyag; mkdir -p anyag/hd
+          for id in 28893 24059 34125 47007 1436 4705 24055 14861 39834 1737 24067 23010 5731 16215 32296; do
+            for q in 1080 720; do
+              curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
+            done
           done
-          python3 - <<'PY'
-          import re,glob,subprocess,os
-          seen=set(); out=[]
-          for f in sorted(glob.glob('anyag/mk/p_*.html')):
-              t=f[11:-5]; h=open(f,errors='ignore').read(); n=0
-              for m in re.finditer(r'videos/(\d+)/\1-360\.mp4', h):
-                  i=m.group(1)
-                  if i in seen: continue
-                  # title near
-                  s=h[max(0,m.start()-3000):m.start()+3000]
-                  tt=re.findall(r'alt="([^"]{5,90})"', s)
-                  seen.add(i); out.append((t,i,tt[0] if tt else '')); n+=1
-                  if n>=6: break
-          with open('anyag/mk/list.txt','w') as w:
-              for t,i,tt in out: w.write(f"{t}\t{i}\t{tt}\n")
-          for t,i,tt in out:
-              subprocess.run(['curl','-sfL','-A','Mozilla/5.0','-o',f'anyag/mk/{i}.mp4',f'https://assets.mixkit.co/videos/{i}/{i}-360.mp4'])
-          for f in glob.glob('anyag/mk/p_*.html'): os.remove(f)
-          PY
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
