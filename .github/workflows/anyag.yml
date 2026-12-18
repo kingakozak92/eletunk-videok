@@ -10,17 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: mixkit
+      - name: hd
         run: |
-          rm -rf anyag; mkdir -p anyag/mk; : > anyag/mk/list.txt
-          for t in vacation beach suitcase travel calendar airplane hiking relaxing office lake; do
-            curl -sfL -A "Mozilla/5.0" "https://mixkit.co/free-stock-video/$t/" -o /tmp/p.html || continue
-            for id in $(grep -oE 'assets\.mixkit\.co/videos/[0-9]+/' /tmp/p.html | grep -oE '[0-9]+' | awk '!s[$0]++' | head -7); do
-              [ -f anyag/mk/$id.mp4 ] && continue
-              curl -sfL -A "Mozilla/5.0" -o anyag/mk/$id.mp4 https://assets.mixkit.co/videos/$id/$id-360.mp4 && printf "%s\t%s\n" "$t" "$id" >> anyag/mk/list.txt
+          rm -rf anyag; mkdir -p anyag/hd
+          for id in 2888 2875 36996 42629 17413 42664 34197 46680 45509 4008 46692 5009 48925 1191 4897; do
+            for q in 1080 720; do
+              curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
             done
           done
-          wc -l anyag/mk/list.txt
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
