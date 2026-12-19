@@ -10,14 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: hd
+      - name: tagclips
         run: |
-          rm -rf anyag; mkdir -p anyag/hd
-          for id in 2888 2875 36996 42629 17413 42664 34197 46680 45509 4008 46692 5009 48925 1191 4897; do
-            for q in 1080 720; do
-              curl -sfL -A "Mozilla/5.0" -o anyag/hd/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4 && { echo "$id $q"; break; }
+          rm -rf anyag; mkdir -p anyag/hd2
+          for tag in waiter cashier chef nurse bakery factory fireworks church; do
+            ids=$(curl -sfL -A "Mozilla/5.0" https://mixkit.co/free-stock-video/$tag/ | grep -oE 'assets\.mixkit\.co/videos/[0-9]+/' | grep -oE '[0-9]+' | awk '!s[$0]++' | head -5)
+            for id in $ids; do
+              curl -sfL -A "Mozilla/5.0" -o anyag/hd2/$id.mp4 https://assets.mixkit.co/videos/$id/$id-720.mp4 && echo "$tag $id" >> anyag/hd2/list.txt
             done
           done
+          cat anyag/hd2/list.txt || true
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
