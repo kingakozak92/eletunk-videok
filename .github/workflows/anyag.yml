@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: tagclips
         run: |
-          rm -rf anyag; mkdir -p anyag/hq /tmp/raw
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; rm -rf anyag; mkdir -p anyag/hq /tmp/raw
           for id in 14729 17412 21336 22856 23115 23407 24047 25480 2847 31218 34096 45923 46755 4809 48385 8909; do
             for q in 2160 1080; do
               if curl -sfL -A "Mozilla/5.0" -o /tmp/raw/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4; then
