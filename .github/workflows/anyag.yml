@@ -13,8 +13,8 @@ jobs:
       - name: tagclips
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; rm -rf anyag; mkdir -p anyag/hq /tmp/raw
-          for id in 14729 17412 21336 22856 23115 23407 24047 25480 2847 31218 34096 45923 46755 4809 48385 8909; do
-            for q in 2160 1080; do
+          for id in 14729 17412 21336 22856 23115 23407 24047 25480 34096 45923 46755 48385 8909; do echo "== $id"; curl -s -o /dev/null -w "%{http_code} " -A "Mozilla/5.0" https://mixkit.co/free-stock-video/x-$id/; 
+            for q in 2160 1440 1080 4k full-hd hd-ready large; do
               if curl -sfL -A "Mozilla/5.0" -o /tmp/raw/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4; then
                 ffmpeg -v error -y -t 20 -i /tmp/raw/$id.mp4 -vf "scale=-2:1920:flags=lanczos,crop=1080:1920" -an -c:v libx264 -preset slow -crf 19 anyag/hq/$id.mp4 && echo "$id $q" >> anyag/hq/list.txt
                 break
