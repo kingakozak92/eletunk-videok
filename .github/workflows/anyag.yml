@@ -12,14 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: tagclips
         run: |
-          rm -rf anyag; mkdir -p anyag/hd2
-          for tag in resignation boss business-meeting cardboard-box handshake calendar construction documents; do
-            ids=$(curl -sfL -A "Mozilla/5.0" https://mixkit.co/free-stock-video/$tag/ | grep -oE 'assets\.mixkit\.co/videos/[0-9]+/' | grep -oE '[0-9]+' | awk '!s[$0]++' | head -5)
-            for id in $ids; do
-              curl -sfL -A "Mozilla/5.0" -o anyag/hd2/$id.mp4 https://assets.mixkit.co/videos/$id/$id-720.mp4 && echo "$tag $id" >> anyag/hd2/list.txt
+          rm -rf anyag; mkdir -p anyag/hq
+          for id in 14729 17412 21336 22856 23115 23407 24047 25480 2847 31218 34096 45923 46755 4809 48385 8909; do
+            for q in 2160 1080; do
+              if curl -sfL -A "Mozilla/5.0" -o anyag/hq/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4; then echo "$id $q" >> anyag/hq/list.txt; break; fi
             done
           done
-          cat anyag/hd2/list.txt || true
+          cat anyag/hq/list.txt || true
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
