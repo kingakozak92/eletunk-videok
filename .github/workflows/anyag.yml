@@ -12,13 +12,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: tagclips
         run: |
-          rm -rf anyag; mkdir -p anyag/hq
+          rm -rf anyag; mkdir -p anyag/hq /tmp/raw
           for id in 14729 17412 21336 22856 23115 23407 24047 25480 2847 31218 34096 45923 46755 4809 48385 8909; do
             for q in 2160 1080; do
-              if curl -sfL -A "Mozilla/5.0" -o anyag/hq/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4; then echo "$id $q" >> anyag/hq/list.txt; break; fi
+              if curl -sfL -A "Mozilla/5.0" -o /tmp/raw/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4; then
+                ffmpeg -v error -y -t 20 -i /tmp/raw/$id.mp4 -vf "scale=-2:1920:flags=lanczos,crop=1080:1920" -an -c:v libx264 -preset slow -crf 19 anyag/hq/$id.mp4 && echo "$id $q" >> anyag/hq/list.txt
+                break
+              fi
             done
           done
-          cat anyag/hq/list.txt || true
+          ls -la anyag/hq; cat anyag/hq/list.txt || true
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
