@@ -13,15 +13,21 @@ jobs:
       - name: tagclips
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; rm -rf anyag; mkdir -p anyag/hq /tmp/raw
-          for id in 14729 17412 21336 22856 23115 23407 24047 25480 34096 45923 46755 48385 8909; do echo "== $id"; curl -s -o /dev/null -w "%{http_code} " -A "Mozilla/5.0" https://mixkit.co/free-stock-video/x-$id/; 
-            for q in 2160 1440 1080 4k full-hd hd-ready large; do
-              if curl -sfL -A "Mozilla/5.0" -o /tmp/raw/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4; then
-                ffmpeg -v error -y -t 20 -i /tmp/raw/$id.mp4 -vf "scale=-2:1920:flags=lanczos,crop=1080:1920" -an -c:v libx264 -preset slow -crf 19 anyag/hq/$id.mp4 && echo "$id $q" >> anyag/hq/list.txt
-                break
-              fi
+          for tag in office business handshake contract construction calendar documents worker factory boss; do
+            ids=$(curl -sfL -A "Mozilla/5.0" https://mixkit.co/free-stock-video/$tag/ | grep -oE 'assets\.mixkit\.co/videos/[0-9]+/' | grep -oE '[0-9]+' | awk '!s[$0]++' | head -14)
+            n=0
+            for id in $ids; do
+              [ $n -ge 4 ] && break
+              [ -f anyag/hq/$id.mp4 ] && continue
+              for q in 2160 1080; do
+                if curl -sfL -A "Mozilla/5.0" -o /tmp/raw/$id.mp4 https://assets.mixkit.co/videos/$id/$id-$q.mp4; then
+                  ffmpeg -nostdin -v error -y -t 16 -i /tmp/raw/$id.mp4 -vf "scale=-2:1920:flags=lanczos,crop=1080:1920" -an -c:v libx264 -preset medium -crf 20 anyag/hq/$id.mp4 && echo "$tag $id $q" >> anyag/hq/list.txt && n=$((n+1))
+                  break
+                fi
+              done
             done
           done
-          ls -la anyag/hq; cat anyag/hq/list.txt || true
+          cat anyag/hq/list.txt || true
       - name: commit
         run: |
           git config user.name bot; git config user.email bot@example.com
