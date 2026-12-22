@@ -13,7 +13,7 @@ jobs:
       - name: tagclips
         run: |
           rm -rf anyag; mkdir -p anyag/hd2
-          for tag in lunch coffee factory warehouse clock sleeping break office; do
+          for tag in resignation boss business-meeting cardboard-box handshake calendar construction documents; do
             ids=$(curl -sfL -A "Mozilla/5.0" https://mixkit.co/free-stock-video/$tag/ | grep -oE 'assets\.mixkit\.co/videos/[0-9]+/' | grep -oE '[0-9]+' | awk '!s[$0]++' | head -5)
             for id in $ids; do
               curl -sfL -A "Mozilla/5.0" -o anyag/hd2/$id.mp4 https://assets.mixkit.co/videos/$id/$id-720.mp4 && echo "$tag $id" >> anyag/hd2/list.txt
